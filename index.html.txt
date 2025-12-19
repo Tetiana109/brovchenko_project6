@@ -18,5 +18,23 @@
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
     allowfullscreen>
   </iframe>
+  <script>
+    const video = document.getElementById('video');
+
+    async function startCamera() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment" }
+        });
+        video.srcObject = stream;
+      } catch (err) {
+        alert("Не вдалося отримати доступ до камери");
+        console.error(err);
+      }
+    }
+
+    startCamera();
+  </script>
 </body>
+
 </html>
